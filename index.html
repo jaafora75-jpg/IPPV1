@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>IPPV - Instituto Politécnico Privado Vinul</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #012148;
+            --secondary-color: #00CCFF;
+            --accent-color: #ffc107;
+            --text-dark: #333;
+            --bg-gray: #f5f5f5;
+            --chat-primary: #0084ff;
+            --chat-secondary: #e4e6eb;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #fff;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .efeito {
+            background: linear-gradient(120deg, rgba(14, 204, 255, 0.9), rgba(1, 33, 72, 0.95));
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            color: #fff;
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .top-bar a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 20px;
+            transition: 0.3s;
+        }
+        .top-bar a:hover {
+            color: var(--accent-color);
+        }
+        .social-icons a {
+            color: white;
+            margin-left: 15px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .logo-ippv {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border: 3px solid var(--accent-color);
+            flex-shrink: 0;
+        }
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        .logo-text .instituicao {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+        }
+        .logo-text .instituicao span {
+            color: var(--secondary-color);
+        }
+        .logo-text .subtitulo {
+            font-size: 11px;
+            color: #666;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        /* ===== MENU ===== */
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+        nav ul li {
+            position: relative;
+            padding: 12px 15px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        nav ul li a:hover,
+        nav ul li.active>a {
+            color: var(--secondary-color);
+        }
+        nav ul li a i {
+            font-size: 14px;
+        }
+
+        /* Dropdown */
+        nav ul li ul {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            border-top: 3px solid var(--primary-color);
+            min-width: 230px;
+            flex-direction: column;
+            padding: 0;
+            margin: 0;
+            z-index: 999;
+        }
+        nav ul li ul li {
+            padding: 0;
+        }
+        nav ul li ul li a {
+            padding: 12px 20px;
+            display: block;
+            font-weight: 400;
+            color: #444;
+            text-transform: none;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+        }
+        nav ul li ul li a:hover {
+            background-color: #f8f9fa;
+            color: var(--primary-color);
+            padding-left: 25px;
+        }
+        nav ul li:hover ul {
+            display: flex;
+        }
+
+        /* ===== SLIDER COM IMAGENS ===== */
+        .slider-container {
+            height: 500px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            overflow: hidden;
+        }
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .slide.active {
+            opacity: 1;
+        }
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .slide .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(1, 33, 72, 0.6);
+        }
+        .slide-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+        }
+        .slide-content h2 {
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+        .slide-content h2 i {
+            color: var(--accent-color);
+        }
+        .slide-content p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-top: 10px;
+        }
+        @media (max-width: 600px) {
+            .slide-content h2 {
+                font-size: 2rem;
+            }
+            .slide-content p {
+                font-size: 1rem;
+            }
+            .slider-container {
+                height: 350px;
+            }
+        }
+
+        /* ===== SERVIÇOS ===== */
+        .services-section {
+            max-width: 1200px;
+            margin: -60px auto 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            position: relative;
+            z-index: 10;
+            padding: 0 20px;
+        }
+        .service-box {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .service-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+        .service-box h3 {
+            color: white;
+            padding: 10px;
+            margin-top: 0;
+            text-transform: uppercase;
+            font-size: 16px;
+            border-radius: 4px;
+        }
+        .service-box i {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-top: 15px;
+            display: block;
+        }
+        .service-box p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #555;
+            margin: 10px 0 15px;
+        }
+
+        /* ===== SOBRE ===== */
+        .about-section {
+            padding: 60px 20px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .about-section h2 {
+            color: var(--primary-color);
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+        .about-section h2 i {
+            color: var(--secondary-color);
+        }
+        .about-section p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+        }
+        .reitor-btn {
+            display: inline-block;
+            padding: 15px 35px;
+            font-size: 15px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-top: 25px;
+            border-radius: 4px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .reitor-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== CONTADORES COM ANIMAÇÃO ===== */
+        .counter-section {
+            background: var(--primary-color);
+            color: white;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .counter-box h3 {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin: 0;
+            font-weight: 700;
+        }
+        .counter-box .counter-suffix {
+            font-size: 2rem;
+            color: var(--secondary-color);
+        }
+        .counter-box p {
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+
+        /* ===== NOTÍCIAS COM IMAGENS ===== */
+        .news-title {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 28px;
+            text-transform: uppercase;
+            margin: 50px 0 20px 0;
+            font-weight: bold;
+        }
+        .news-title i {
+            color: var(--secondary-color);
+            margin-right: 10px;
+        }
+        .news-grid {
+            max-width: 1200px;
+            margin: 0 auto 60px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .card-body {
+            padding: 25px;
+        }
+        .card-body h4 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: #222;
+        }
+        .card-body p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        .card-body .btn-leia {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 20px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 13px;
+            transition: background 0.3s;
+        }
+        .card-body .btn-leia:hover {
+            background: var(--secondary-color);
+        }
+
+        /* ===== MODAL ===== */
+        .modal-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .mycontainer {
+            display: flex;
+            background: linear-gradient(120deg, rgba(14, 204, 255, 0.98), rgba(1, 33, 72, 0.98));
+            padding: 30px;
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+            color: white;
+            border: 2px solid var(--accent-color);
+            border-radius: 12px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .photo-container {
+            text-align: center;
+            flex: 1 1 200px;
+        }
+        .photo-container img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+        }
+        .photo-container h4 {
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        .message-content {
+            flex: 2 1 300px;
+        }
+        .message-content h3 {
+            color: var(--accent-color);
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        .message-content ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+        .message-content ul li {
+            padding: 6px 0;
+            font-size: 15px;
+        }
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 35px;
+            color: white;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+
+        /* ===== FOOTER ORGANIZADO ===== */
+        footer {
+            background: #0a1a2e;
+            color: #c0d0e0;
+            padding: 0;
+            font-size: 14px;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .footer-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px 40px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        .footer-brand h3 {
+            color: #fff;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        .footer-brand h3 span {
+            color: var(--secondary-color);
+        }
+        .footer-brand p {
+            color: #94a8b8;
+            line-height: 1.7;
+            font-size: 14px;
+            max-width: 320px;
+        }
+        .footer-brand .social-footer {
+            margin-top: 18px;
+        }
+        .footer-brand .social-footer a {
+            color: #94a8b8;
+            font-size: 20px;
+            margin-right: 18px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .footer-brand .social-footer a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 18px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 35px;
+            height: 3px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        .footer-col ul li a {
+            color: #94a8b8;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .footer-col ul li a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+        .footer-col ul li i {
+            width: 20px;
+            color: var(--secondary-color);
+        }
+
+        /* ===== RODAPÉ INFERIOR HORIZONTAL ===== */
+        .footer-bottom {
+            background: #061120;
+            padding: 16px 20px;
+            border-top: 1px solid #1a3145;
+        }
+        .footer-bottom-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px 30px;
+            font-size: 13px;
+            color: #6a859e;
+        }
+        .footer-bottom-content .copyright {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .footer-bottom-content .legal-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .footer-bottom-content .legal-links a {
+            color: #6a859e;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .footer-bottom-content .legal-links a:hover {
+            color: var(--secondary-color);
+        }
+        .footer-bottom-content .legal-links .separator {
+            color: #2a4055;
+        }
+
+        /* ===== BOTÕES FLUTUANTES (ORDEM CORRETA) ===== */
+        .floating-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+
+        .floating-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .floating-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+        }
+        .btn-facebook {
+            background-color: #1877f2;
+        }
+
+        /* ===== BOTÃO CHAT (AGORA ABAIXO DO FACEBOOK) ===== */
+        .chat-toggle {
+            position: fixed;
+            bottom: 170px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0084ff, #0056b3);
+            color: white;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chat-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+        }
+        .chat-toggle .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 11px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* ===== CHAT WINDOW ===== */
+        .chat-window {
+            position: fixed;
+            bottom: 240px;
+            right: 30px;
+            width: 380px;
+            max-width: 90vw;
+            height: 500px;
+            max-height: 70vh;
+            background: white;
+            border-radius: 16px 16px 12px 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+            z-index: 1001;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.1);
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chat-window.open {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .chat-header .chat-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .chat-header .chat-title i {
+            font-size: 20px;
+        }
+        .chat-header .chat-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+        .chat-header .chat-close:hover {
+            opacity: 1;
+            transform: rotate(90deg);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 16px 18px;
+            overflow-y: auto;
+            background: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .chat-messages .message {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+        .chat-messages .message.bot {
+            background: white;
+            color: #1a1a1a;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .chat-messages .message.user {
+            background: var(--chat-primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .chat-messages .message .quick-reply {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 14px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+        }
+        .chat-messages .message .quick-reply:hover {
+            background: var(--secondary-color);
+        }
+        .chat-messages .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background: white;
+            padding: 10px 16px;
+            border-radius: 12px;
+            border-bottom-left-radius: 4px;
+            font-size: 13px;
+            color: #888;
+        }
+        .chat-messages .typing-indicator span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #888;
+            margin: 0 2px;
+            animation: typing 1.4s infinite;
+        }
+        .chat-messages .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .chat-messages .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.3; }
+            30% { transform: translateY(-6px); opacity: 1; }
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 12px 16px;
+            border-top: 1px solid #e4e6eb;
+            background: white;
+            flex-shrink: 0;
+            gap: 8px;
+        }
+        .chat-input-area input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid #ddd;
+            border-radius: 24px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .chat-input-area input:focus {
+            border-color: var(--chat-primary);
+            box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.1);
+        }
+        .chat-input-area .chat-send {
+            padding: 10px 18px;
+            background: var(--chat-primary);
+            color: white;
+            border: none;
+            border-radius: 24px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .chat-input-area .chat-send:hover {
+            background: #0056b3;
+        }
+
+        /* ===== ALERT OFFLINE ===== */
+        .offline-alert {
+            display: none;
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent-color);
+            color: #222;
+            padding: 12px 25px;
+            border-radius: 4px;
+            z-index: 10000;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 992px) {
+            .footer-main {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+            .footer-bottom-content {
+                flex-direction: row;
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar {
+                padding: 10px 20px;
+                font-size: 12px;
+                flex-direction: column;
+                text-align: center;
+            }
+            .top-bar a {
+                margin-right: 10px;
+            }
+            .nav-container {
+                padding: 10px 20px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .logo-area {
+                justify-content: center;
+            }
+            nav ul {
+                justify-content: center;
+            }
+            nav ul li {
+                padding: 8px 10px;
+            }
+            nav ul li a {
+                font-size: 12px;
+            }
+            .services-section {
+                margin: -30px auto 30px auto;
+            }
+            .counter-box h3 {
+                font-size: 2rem;
+            }
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
+            }
+            .logo-text .instituicao {
+                font-size: 18px;
+            }
+            .floating-buttons {
+                bottom: 20px;
+                right: 20px;
+                gap: 10px;
+            }
+            .floating-btn {
+                width: 48px;
+                height: 48px;
+                font-size: 24px;
+            }
+            .chat-toggle {
+                bottom: 155px;
+                right: 20px;
+                width: 48px;
+                height: 48px;
+                font-size: 24px;
+            }
+            .chat-window {
+                bottom: 220px;
+                right: 10px;
+                width: 95vw;
+                height: 60vh;
+            }
+            .footer-main {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 30px 20px;
+            }
+            .footer-brand p {
+                max-width: 100%;
+            }
+            .footer-bottom-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+            }
+            .footer-bottom-content .legal-links {
+                justify-content: center;
+                gap: 12px;
+            }
+            .footer-bottom-content .legal-links .separator {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav ul li ul {
+                position: static;
+                box-shadow: none;
+                border-top: none;
+                background: #f8f9fa;
+            }
+            nav ul li:hover ul {
+                display: none;
+            }
+            nav ul li ul li a {
+                padding-left: 30px;
+            }
+            .mycontainer {
+                padding: 20px;
+                flex-direction: column;
+                align-items: center;
+            }
+            .photo-container img {
+                width: 120px;
+                height: 120px;
+            }
+            .footer-main {
+                padding: 20px 15px;
+                gap: 25px;
+            }
+            .footer-brand h3 {
+                font-size: 19px;
+            }
+            .footer-bottom-content .legal-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .counter-box h3 {
+                font-size: 1.8rem;
+            }
+            .counter-box .counter-suffix {
+                font-size: 1.2rem;
+            }
+            .chat-window {
+                height: 70vh;
+                bottom: 210px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="offlineAlert" class="offline-alert"></div>
+
+    <!-- TOP BAR -->
+    <div class="top-bar efeito">
+        <div>
+            <a href="tel:+244929573785"><i class="fa fa-phone"></i> +244 929 573 785</a>
+            <a href="mailto:info@ippv.ao"><i class="fa fa-envelope"></i> info@ippv.ao</a>
+        </div>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/ippv" target="_blank"><i class="fa fa-facebook"></i></a>
+            <a href="#" onclick="alertOffline('LinkedIn')"><i class="fa fa-linkedin"></i></a>
+            <a href="#" onclick="alertOffline('YouTube')"><i class="fa fa-youtube"></i></a>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <div class="logo-ippv">
+                    <div class="logo-icon">IPPV</div>
+                    <div class="logo-text">
+                        <span class="instituicao">INSTITUTO <span>POLITÉCNICO</span></span>
+                        <span class="instituicao" style="font-size:18px; color:var(--secondary-color);">PRIVADO VINUL</span>
+                        <span class="subtitulo">Ensino · Inovação · Futuro</span>
+                    </div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active"><a href="#"><i class="fa fa-home"></i> Início</a></li>
+                    <li>
+                        <a href="#"><i class="fa fa-university"></i> Sobre</a>
+                        <ul>
+                            <li><a href="Historia.html">História do IPPV</a></li>
+                            <li><a href="#">Equipa Directiva</a></li>
+                            <li><a href="#">Missão e Visão</a></li>
+                            <li><a href="#">Parceiros</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#"><i class="fa fa-graduation-cap"></i> Ensino</a>
+                        <ul>
+                            <li><a href="#">Graduação</a></li>
+                            <li><a href="#">Pós-Graduação</a></li>
+                            <li><a href="#">Cursos Técnicos</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#"><i class="fa fa-building"></i> Unidades</a></li>
+                    <li><a href="#"><i class="fa fa-envelope"></i> Contactos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SLIDER COM IMAGENS -->
+    <div class="slider-container">
+        <div class="slide active">
+            <img src="ippv.png" alt="Campus IPPV">
+            <div class="overlay"></div>
+            <div class="slide-content">
+                <h2><i class=""></i> Ensino de Excelência</h2>
+                <p>Formando profissionais para o futuro de Angola</p>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="alunos.png" alt="Estudantes IPPV">
+            <div class="overlay"></div>
+            <div class="slide-content">
+                <h2><i class=""></i> Inovação e Pesquisa</h2>
+                <p>Desenvolvendo soluções para os desafios do século XXI</p>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="alunos.png" alt="Biblioteca IPPV">
+            <div class="overlay"></div>
+            <div class="slide-content">
+                <h2><i class=""></i> Futuro Promissor</h2>
+                <p>Preparando líderes para um mundo em transformação</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVIÇOS -->
+    <div class="services-section">
+        <div class="service-box">
+            <h3 class="efeito">INSTITUTO POLITÉCNICO PRIVADO VINUL</h3>
+            <p>Fundado para oferecer ensino de qualidade, o IPPV é referência em formação técnica e profissional em Angola.</p>
+            <i class="fa fa-university"></i>
+        </div>
+        <div class="service-box">
+            <h3 class="efeito">ENSINO DIVERSIFICADO</h3>
+            <p>Ministramos cursos nas áreas de Engenharia, Gestão, Ciências Sociais, Saúde e Tecnologias de Informação.</p>
+            <i class="fa fa-book"></i>
+        </div>
+        <div class="service-box">
+            <h3 class="efeito">INOVAÇÃO & PESQUISA</h3>
+            <p>Somos pioneiros na investigação aplicada, com projetos que impactam diretamente a comunidade e o mercado.</p>
+            <i class="fa fa-search"></i>
+        </div>
+    </div>
+
+    <!-- SOBRE -->
+    <div class="about-section">
+        <h2><i class="fa fa-university"></i> Conheça o IPPV</h2>
+        <p>O Instituto Politécnico Privado Vinul (IPPV) é uma instituição de ensino superior comprometida com a formação de profissionais competentes, éticos e inovadores. A nossa visão é ser referência em Angola na formação técnica e tecnológica, promovendo o desenvolvimento sustentável do país.</p>
+        <button class="reitor-btn" onclick="openModal()"><i class="fa fa-user"></i> Mensagem do Director</button>
+    </div>
+
+    <!-- ===== CONTADORES COM ANIMAÇÃO ===== -->
+    <div class="counter-section" id="counterSection">
+        <div class="counter-box">
+            <h3><span id="counterAlunos">0</span><span class="counter-suffix">+</span></h3>
+            <p>ESTUDANTES</p>
+        </div>
+        <div class="counter-box">
+            <h3><span id="counterCursos">0</span><span class="counter-suffix">+</span></h3>
+            <p>CURSOS</p>
+        </div>
+        <div class="counter-box">
+            <h3><span id="counterPosGrad">0</span></h3>
+            <p>CURSOS DE PÓS-GRADUAÇÃO</p>
+        </div>
+        <div class="counter-box">
+            <h3><span id="counterUnidades">0</span></h3>
+            <p>UNIDADES ORGÂNICAS</p>
+        </div>
+    </div>
+
+    <!-- NOTÍCIAS COM IMAGENS -->
+    <div class="news-title"><i class="fa fa-newspaper-o"></i> Notícias Recentes</div>
+    <div class="news-grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Inscrições">
+            <div class="card-body">
+                <h4>Abertas as inscrições para o ano lectivo 2026</h4>
+                <p>O IPPV informa a comunidade académica que estão abertas as inscrições para os cursos de graduação e pós-graduação para o ano lectivo de 2026.</p>
+                <a href="#" class="btn-leia" onclick="alertOffline('Notícia completa')">Leia mais</a>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Inovação">
+            <div class="card-body">
+                <h4>IPPV lança centro de inovação tecnológica</h4>
+                <p>O Instituto Politécnico Privado Vinul inaugurou o seu novo centro de inovação, que irá fomentar a pesquisa aplicada e o empreendedorismo.</p>
+                <a href="#" class="btn-leia" onclick="alertOffline('Notícia completa')">Leia mais</a>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Parcerias">
+            <div class="card-body">
+                <h4>IPPV estabelece parceria com universidades europeias</h4>
+                <p>Novos acordos de cooperação internacional permitirão o intercâmbio de estudantes e docentes com instituições de Portugal e Espanha.</p>
+                <a href="#" class="btn-leia" onclick="alertOffline('Notícia completa')">Leia mais</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DIRECTOR -->
+    <div class="modal-container" id="modalContainer">
+        <div class="mycontainer">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div class="photo-container">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Director IPPV" />
+                <h4>Prof. Dr. João Vinul</h4>
+                <p style="font-size:13px; opacity:0.8;">Director-Geral do IPPV</p>
+            </div>
+            <div class="message-content">
+                <h3><i class="fa fa-quote-left" style="color:var(--accent-color);"></i> Mensagem do Director</h3>
+                <p style="font-size:15px; line-height:1.8;">O Instituto Politécnico Privado Vinul (IPPV) nasceu com a missão de transformar o ensino superior em Angola, oferecendo formação de excelência que prepara os jovens para os desafios do mercado de trabalho e para o desenvolvimento sustentável do nosso país.</p>
+                <ul>
+                    <li><i class="fa fa-check-circle" style="color:var(--accent-color);"></i> Formação com qualidade e rigor</li>
+                    <li><i class="fa fa-check-circle" style="color:var(--accent-color);"></i> Investimento em infraestruturas modernas</li>
+                    <li><i class="fa fa-check-circle" style="color:var(--accent-color);"></i> Compromisso com a inovação e a pesquisa</li>
+                    <li><i class="fa fa-check-circle" style="color:var(--accent-color);"></i> Parcerias nacionais e internacionais</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-main">
+            <div class="footer-brand">
+                <h3>IPPV <span>Vinul</span></h3>
+                <p>Instituto Politécnico Privado Vinul – uma instituição de referência no ensino superior em Angola, comprometida com a formação de profissionais competentes e inovadores.</p>
+                <div class="social-footer">
+                    <a href="https://www.facebook.com/ippv" target="_blank"><i class="fa fa-facebook"></i></a>
+                    <a href="#" onclick="alertOffline('Instagram')"><i class="fa fa-instagram"></i></a>
+                    <a href="#" onclick="alertOffline('LinkedIn')"><i class="fa fa-linkedin"></i></a>
+                    <a href="#" onclick="alertOffline('YouTube')"><i class="fa fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Institucional</h4>
+                <ul>
+                    <li><a href="#">História</a></li>
+                    <li><a href="#">Missão e Visão</a></li>
+                    <li><a href="#">Equipa Directiva</a></li>
+                    <li><a href="#">Parceiros</a></li>
+                    <li><a href="#">Documentos</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Ensino</h4>
+                <ul>
+                    <li><a href="#">Graduação</a></li>
+                    <li><a href="#">Pós-Graduação</a></li>
+                    <li><a href="#">Cursos Técnicos</a></li>
+                    <li><a href="#">Calendário Académico</a></li>
+                    <li><a href="#">Editais</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contactos</h4>
+                <ul>
+                    <li><i class="fa fa-phone"></i> +244 929 573 785</li>
+                    <li><i class="fa fa-whatsapp"></i> +244 929 573 785</li>
+                    <li><i class="fa fa-envelope"></i> info@ippv.ao</li>
+                    <li><i class="fa fa-map-marker"></i> Luanda, Angola</li>
+                    <li><i class="fa fa-clock-o"></i> Seg–Sex: 8h – 17h</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <div class="copyright">
+                    <i class="fa fa-copyright"></i> 2026 IPPV. Todos os direitos reservados.
+                </div>
+                <div class="legal-links">
+                    <a href="#">Política de Privacidade</a>
+                    <span class="separator">|</span>
+                    <a href="#">Termos de Uso</a>
+                    <span class="separator">|</span>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== BOTÕES FLUTUANTES (ORDEM: FACEBOOK → WHATSAPP → CHAT) ===== -->
+    <div class="floating-buttons">
+        <a href="https://wa.me/244929573785" target="_blank" class="floating-btn btn-whatsapp" title="WhatsApp">
+            <i class="fa fa-whatsapp"></i>
+        </a>
+        <a href="https://www.facebook.com/ippv" target="_blank" class="floating-btn btn-facebook" title="Facebook">
+            <i class="fa fa-facebook"></i>
+        </a>
+    </div>
+
+    <!-- ===== CHATBOT (ABAIXO DO FACEBOOK) ===== -->
+    <button class="chat-toggle" id="chatToggle" onclick="toggleChat()">
+        <i class="fa fa-comments"></i>
+        <span class="badge">1</span>
+    </button>
+
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div class="chat-title">
+                <i class="fa fa-robot"></i>
+                <span>Atendimento IPPV</span>
+            </div>
+            <button class="chat-close" onclick="toggleChat()">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                👋 Olá! Bem-vindo ao IPPV - Instituto Politécnico Privado Vinul.<br><br>
+                ❓ Como posso ajudar? Selecione uma opção ou escreva sua pergunta:
+                <br><br>
+                <button class="quick-reply" onclick="sendQuickReply('localizacao')">📍 Localização</button>
+                <button class="quick-reply" onclick="sendQuickReply('cursos')">📚 Cursos disponíveis</button>
+                <button class="quick-reply" onclick="sendQuickReply('propina')">💰 Valores das propinas</button>
+                <button class="quick-reply" onclick="sendQuickReply('inscricao')">📝 Como me inscrever?</button>
+            </div>
+            <div class="typing-indicator" id="typingIndicator">
+                <span></span><span></span><span></span> IPPV está digitando...
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Digite sua pergunta..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button class="chat-send" onclick="sendMessage()">
+                <i class="fa fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ===== FUNÇÕES DO CHATBOT =====
+        function toggleChat() {
+            const window = document.getElementById('chatWindow');
+            window.classList.toggle('open');
+            if (window.classList.contains('open')) {
+                document.getElementById('chatInput').focus();
+            }
+        }
+
+        function sendQuickReply(type) {
+            const input = document.getElementById('chatInput');
+            const messages = {
+                'localizacao': '📍 Qual é a localização do IPPV?',
+                'cursos': '📚 Quantos cursos tem a escola?',
+                'propina': '💰 Quais são os valores das propinas?',
+                'inscricao': '📝 Como posso me inscrever?'
+            };
+            input.value = messages[type] || '';
+            sendMessage();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            addMessage(message, 'user');
+            input.value = '';
+            showTyping();
+
+            setTimeout(() => {
+                hideTyping();
+                const response = getBotResponse(message);
+                addMessage(response, 'bot');
+            }, 800 + Math.random() * 600);
+        }
+
+        function addMessage(text, sender) {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = 'message ' + sender;
+            div.innerHTML = text;
+            container.insertBefore(div, document.getElementById('typingIndicator'));
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showTyping() {
+            document.getElementById('typingIndicator').style.display = 'flex';
+            document.getElementById('chatMessages').scrollTop = document.getElementById('chatMessages').scrollHeight;
+        }
+
+        function hideTyping() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function getBotResponse(userMessage) {
+            const msg = userMessage.toLowerCase();
+
+            // ===== Perguntas sobre Localização =====
+            if (msg.includes('local') || msg.includes('onde') || msg.includes('endereço') || msg.includes('mapa')) {
+                return `📍 <b>Localização do IPPV</b><br><br>
+                O <b>Instituto Politécnico Privado Vinul</b> está localizado em:<br><br>
+                🏢 <b>Endereço:</b> Luanda, Angola<br>
+                📍 <b>Referência:</b> Próximo ao centro da cidade<br><br>
+                🗺️ Para mais detalhes, entre em contato pelo WhatsApp que enviaremos a localização exata!`;
+            }
+
+            // ===== Perguntas sobre Cursos =====
+            if (msg.includes('curso') || msg.includes('cursos') || msg.includes('quantos') || msg.includes('oferece') || msg.includes('graduação')) {
+                return `📚 <b>Cursos Disponíveis no IPPV</b><br><br>
+                O IPPV oferece <b>15+ cursos</b> distribuídos nas seguintes áreas:<br><br>
+                🔹 <b>Engenharia</b> (Civil, Informática, Eletrónica)<br>
+                🔹 <b>Gestão</b> (Administração, Contabilidade, Marketing)<br>
+                🔹 <b>Ciências Sociais</b> (Direito, Psicologia, Comunicação)<br>
+                🔹 <b>Saúde</b> (Enfermagem, Farmácia)<br>
+                🔹 <b>Tecnologias de Informação</b><br><br>
+                📌 Também oferecemos <b>10 cursos de Pós-Graduação</b>.<br><br>
+                Para mais informações sobre cada curso, fale connosco no WhatsApp!`;
+            }
+
+            // ===== Perguntas sobre Propinas =====
+            if (msg.includes('propina') || msg.includes('preço') || msg.includes('valor') || msg.includes('mensalidade') || msg.includes('custa') || msg.includes('pagamento')) {
+                return `💰 <b>Valores das Propinas</b><br><br>
+                Os valores das propinas variam conforme o curso e o nível de ensino:<br><br>
+                📌 <b>Graduação:</b> A partir de 150.000 Kz/mês<br>
+                📌 <b>Pós-Graduação:</b> A partir de 250.000 Kz/mês<br>
+                📌 <b>Cursos Técnicos:</b> A partir de 80.000 Kz/mês<br><br>
+                🎓 <b>Descontos especiais</b> para pagamento antecipado e para grupos!<br><br>
+                Para saber o valor exato do curso que deseja, fale connosco no WhatsApp!`;
+            }
+
+            // ===== Perguntas sobre Inscrição =====
+            if (msg.includes('inscrição') || msg.includes('inscrever') || msg.includes('matrícula') || msg.includes('como') || msg.includes('documentos') || msg.includes('requisitos')) {
+                return `📝 <b>Processo de Inscrição</b><br><br>
+                Para se inscrever no IPPV, siga os passos:<br><br>
+                1️⃣ <b>Documentos necessários:</b><br>
+                &nbsp;&nbsp;• Cópia do BI ou Passaporte<br>
+                &nbsp;&nbsp;• Certificado de habilitações<br>
+                &nbsp;&nbsp;• 2 fotos tipo passe<br>
+                &nbsp;&nbsp;• Comprovante de residência<br><br>
+                2️⃣ <b>Como fazer:</b><br>
+                &nbsp;&nbsp;• Presencialmente na secretaria do IPPV<br>
+                &nbsp;&nbsp;• Online através do nosso portal<br><br>
+                3️⃣ <b>Prazos:</b> As inscrições estão abertas para o ano lectivo 2026!<br><br>
+                📞 Para mais detalhes, fale connosco no WhatsApp!`;
+            }
+
+            // ===== Perguntas sobre Horário =====
+            if (msg.includes('horário') || msg.includes('horario') || msg.includes('funciona') || msg.includes('aberto') || msg.includes('atendimento')) {
+                return `🕐 <b>Horário de Funcionamento</b><br><br>
+                O IPPV funciona de:<br><br>
+                🕗 <b>Segunda a Sexta:</b> 8h às 17h<br>
+                🕗 <b>Sábado:</b> 8h às 13h (atendimento administrativo)<br>
+                🕗 <b>Domingo:</b> Fechado<br><br>
+                📞 Para atendimento especial, agende pelo WhatsApp!`;
+            }
+
+            // ===== Perguntas sobre Contacto =====
+            if (msg.includes('contato') || msg.includes('contacto') || msg.includes('telefone') || msg.includes('email') || msg.includes('whatsapp')) {
+                return `📞 <b>Contactos do IPPV</b><br><br>
+                📱 <b>WhatsApp:</b> +244 929 573 785<br>
+                📞 <b>Telefone:</b> +244 929 573 785<br>
+                ✉️ <b>Email:</b> info@ippv.ao<br>
+                📍 <b>Endereço:</b> Luanda, Angola<br><br>
+                💬 Fale connosco agora mesmo! Clique no botão do WhatsApp.`;
+            }
+
+            // ===== Perguntas sobre a Instituição =====
+            if (msg.includes('história') || msg.includes('historia') || msg.includes('fundação') || msg.includes('fundado') || msg.includes('quem') || msg.includes('somos')) {
+                return `🏛️ <b>Quem Somos</b><br><br>
+                O <b>Instituto Politécnico Privado Vinul (IPPV)</b> é uma instituição de ensino superior comprometida com a formação de profissionais competentes, éticos e inovadores.<br><br>
+                🎯 <b>Missão:</b> Oferecer ensino de qualidade que prepara os jovens para os desafios do mercado de trabalho.<br>
+                🌟 <b>Visão:</b> Ser referência em Angola na formação técnica e tecnológica.<br><br>
+                📚 Fundado em 2014, já formamos centenas de profissionais em todo o país.`;
+            }
+
+            // ===== Resposta para perguntas que não sabe =====
+            return `🤔 <b>Não entendi a sua pergunta...</b><br><br>
+            Mas não se preocupe! Posso ajudar com estas informações:<br><br>
+            📍 Localização<br>
+            📚 Cursos disponíveis<br>
+            💰 Valores das propinas<br>
+            📝 Como me inscrever<br>
+            🕐 Horário de funcionamento<br>
+            📞 Contactos<br><br>
+            💬 Para perguntas mais específicas, <b>fale connosco diretamente no WhatsApp</b> clicando no botão verde!<br><br>
+            <i>Teremos todo o prazer em atendê-lo! 😊</i>`;
+        }
+
+        // ===== CONTADORES ANIMADOS =====
+        function animateCounters() {
+            const counterAlunos = document.getElementById('counterAlunos');
+            const counterCursos = document.getElementById('counterCursos');
+            const counterPosGrad = document.getElementById('counterPosGrad');
+            const counterUnidades = document.getElementById('counterUnidades');
+
+            const targetAlunos = 500;
+            const targetCursos = 15;
+            const targetPosGrad = 10;
+            const targetUnidades = 4;
+
+            const duration = 2500;
+            const startTime = performance.now();
+
+            function updateCounters(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+
+                counterAlunos.textContent = Math.floor(easeOut * targetAlunos);
+                counterCursos.textContent = Math.floor(easeOut * targetCursos);
+                counterPosGrad.textContent = Math.floor(easeOut * targetPosGrad);
+                counterUnidades.textContent = Math.floor(easeOut * targetUnidades);
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounters);
+                } else {
+                    counterAlunos.textContent = targetAlunos;
+                    counterCursos.textContent = targetCursos;
+                    counterPosGrad.textContent = targetPosGrad;
+                    counterUnidades.textContent = targetUnidades;
+                }
+            }
+            requestAnimationFrame(updateCounters);
+        }
+
+        function startCounterAnimation() {
+            const counterSection = document.getElementById('counterSection');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        observer.unobserve(counterSection);
+                    }
+                });
+            }, { threshold: 0.3 });
+            observer.observe(counterSection);
+        }
+
+        document.addEventListener('DOMContentLoaded', startCounterAnimation);
+
+        // ===== SLIDER AUTOMÁTICO =====
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        setInterval(nextSlide, 4500);
+
+        // ===== MODAL =====
+        function openModal() {
+            document.getElementById('modalContainer').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalContainer').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('modalContainer').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        function alertOffline(servico) {
+            const alerta = document.getElementById('offlineAlert');
+            alerta.innerText = `⚠️ O módulo "${servico}" está em desenvolvimento.`;
+            alerta.style.display = 'block';
+            setTimeout(() => {
+                alerta.style.display = 'none';
+            }, 3500);
+        }
+    </script>
+
+</body>
+</html>
